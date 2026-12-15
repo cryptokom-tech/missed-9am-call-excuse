@@ -10,8 +10,13 @@ import sys
 LINE = "Sorry \u2014 my cat sat on my laptop and somehow joined a different meeting as me."
 
 
+def valid(line: str) -> bool:
+    """Gate: one non-blank line of 1-120 characters, no surrounding padding."""
+    return bool(line.strip()) and line == line.strip() and "\n" not in line and 1 <= len(line) <= 120
+
+
 def main() -> int:
-    if not LINE or len(LINE) > 120 or "\n" in LINE or not LINE.strip():
+    if not valid(LINE):
         print("invalid entry line", file=sys.stderr)
         return 1
     os.makedirs("/output", exist_ok=True)
